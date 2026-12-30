@@ -65,7 +65,7 @@ manage.py  requirements.txt  .env.example  .gitignore
 Requires **Python 3.12 or newer**.
 
 ```bash
-git clone <your-repo-url>
+git clone <github.com/Urataroll/django-sms-sender>
 cd sms_project
 
 python -m venv venv
