@@ -1,0 +1,16 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SMS Sender{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'sms_app/style.css' %}">
+</head>
+<body>
+  <nav><strong>📱 Django SMS Sender</strong><a href="{% url 'send' %}">Send SMS</a><a href="{% url 'history' %}">History</a></nav>
+  <main>
+    {% for message in messages %}<div class="alert {{ message.tags }}" role="alert">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

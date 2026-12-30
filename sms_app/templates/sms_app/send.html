@@ -1,0 +1,27 @@
+{% extends "sms_app/base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Send an SMS</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <label for="{{ form.recipient.id_for_label }}">{{ form.recipient.label }}</label>
+    {{ form.recipient }}{{ form.recipient.errors }}
+    <label for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+    {{ form.message }}{{ form.message.errors }}
+    <div class="meta"><span>Characters: <span id="count">0</span> / 480</span><span>SMS parts: <span id="parts">0</span></span></div>
+    <div class="preview"><strong>Preview:</strong> <span id="preview">(nothing yet)</span></div>
+    <button type="submit">Send SMS</button>
+  </form>
+</div>
+<script>
+  const msg = document.getElementById("{{ form.message.id_for_label }}");
+  const count = document.getElementById("count"), parts = document.getElementById("parts"), prev = document.getElementById("preview");
+  function update() {
+    const n = msg.value.length;
+    count.textContent = n; parts.textContent = Math.ceil(n / 160);
+    count.parentElement.classList.toggle("over", n > 480);
+    prev.textContent = msg.value || "(nothing yet)";
+  }
+  msg.addEventListener("input", update); update();
+</script>
+{% endblock %}

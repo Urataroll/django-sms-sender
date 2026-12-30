@@ -1,0 +1,24 @@
+{% extends "sms_app/base.html" %}
+{% block title %}History · SMS Sender{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Sending History</h1>
+  <div class="stats">
+    <div class="stat"><b>{{ total }}</b>Total attempts</div>
+    <div class="stat"><b>{{ submitted }}</b>Submitted</div>
+    <div class="stat"><b>{{ failed }}</b>Failed</div>
+  </div>
+  <p style="color:var(--muted);font-size:.85rem">“Submitted” means the provider accepted the request. It does not confirm delivery.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>When</th><th>Recipient</th><th>Message</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for log in logs %}
+      <tr><td>{{ log.created_at|date:"M d, H:i" }}</td><td>{{ log.recipient }}</td><td>{{ log.message|truncatechars:60 }}</td>
+          <td><span class="badge {{ log.status }}" title="{{ log.detail }}">{{ log.get_status_display }}</span></td></tr>
+    {% empty %}<tr><td colspan="4">No messages yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}
