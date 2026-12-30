@@ -4,8 +4,8 @@
 
 A Django web app where a user enters a recipient phone number and a message, and the app sends the SMS through the **TextBee** SMS gateway. TextBee uses an Android phone with a SIM as the sender, so it works in the Philippines (unlike Twilio). The app validates input, handles provider and network errors, and keeps a history of every sending attempt.
 
-- **Demo video:** `<paste your video link here>`
-- **Repository:** `<paste your GitHub repo link here>`
+- **Demo video:** `https://youtu.be/Z6Ic1GxrudQ`
+- **Repository:** `github.com/Urataroll/django-sms-sender`
 
 ## 1. Application Objectives
 
